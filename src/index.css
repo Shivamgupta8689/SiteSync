@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-gray-50 via-gray-50 to-gray-100 text-gray-900 font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  #root {
+    @apply min-h-screen;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-700 text-white px-6 py-3.5 rounded-xl font-semibold 
+           shadow-lg shadow-primary-500/30 hover:shadow-xl hover:shadow-primary-500/40
+           active:scale-[0.98] transition-all duration-200 transform;
+  }
+  
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed shadow-none;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-gray-800 px-6 py-3.5 rounded-xl font-semibold border-2 border-gray-200
+           hover:bg-gray-50 hover:border-gray-300 active:scale-[0.98] transition-all duration-200 transform shadow-sm;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5
+           hover:shadow-lg hover:shadow-gray-300/50 transition-all duration-300;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-2xl shadow-xl shadow-gray-300/30 border border-gray-100 p-6;
+  }
+  
+  .status-approved {
+    @apply bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 px-3.5 py-1.5 rounded-full 
+           text-xs font-semibold border border-green-200 shadow-sm;
+  }
+  
+  .status-pending {
+    @apply bg-gradient-to-r from-yellow-50 to-amber-50 text-yellow-700 px-3.5 py-1.5 rounded-full 
+           text-xs font-semibold border border-yellow-200 shadow-sm;
+  }
+  
+  .status-rejected {
+    @apply bg-gradient-to-r from-red-50 to-rose-50 text-red-700 px-3.5 py-1.5 rounded-full 
+           text-xs font-semibold border border-red-200 shadow-sm;
+  }
+  
+  .status-completed {
+    @apply bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 px-3.5 py-1.5 rounded-full 
+           text-xs font-semibold border border-green-200 shadow-sm;
+  }
+  
+  .status-delayed {
+    @apply bg-gradient-to-r from-red-50 to-rose-50 text-red-700 px-3.5 py-1.5 rounded-full 
+           text-xs font-semibold border border-red-200 shadow-sm;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500/20 
+           focus:border-primary-500 transition-all duration-200 bg-white text-gray-900
+           placeholder:text-gray-400;
+  }
+
+  .input-field:focus {
+    @apply shadow-lg shadow-primary-500/10;
+  }
+
+  .section-header {
+    @apply text-2xl font-bold text-gray-900 mb-1 tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-gray-600 text-sm mb-6;
+  }
+
+  .kpi-card {
+    @apply card relative overflow-hidden cursor-pointer;
+  }
+
+  .kpi-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white to-gray-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300;
+  }
+
+  .progress-bar {
+    @apply w-full bg-gray-200 rounded-full h-2.5 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-primary-500 to-primary-600 transition-all duration-500 shadow-sm;
+  }
+}
+
